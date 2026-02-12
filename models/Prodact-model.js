@@ -4,7 +4,10 @@ const productSchema = mongoose.Schema({
   image: String,
   name: String,
   price: Number,
-  dicount: Number,
+  dicount: {
+    type: Number,
+    default: 0
+  },
   bgColor: String,
   panelColor: String,
   textColor: String

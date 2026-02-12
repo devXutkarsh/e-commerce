@@ -11,12 +11,12 @@ const OwnerSchema = mongoose.Schema({
 
   email: String,
   password: String,
-  order: {
+  product: {
     type: Array,
     default: []
   },
-  contact: Number,
   picture: String,
+  gstno: String
 
 });
 
