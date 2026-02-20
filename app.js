@@ -18,7 +18,7 @@ app.use(cookieParser())
 
 app.use('/owerns', ownerRouter)
 app.use('/product', productRouter)
-app.use('/userRouter', userRouter)
+app.use('/users', userRouter)
 
 app.get('/', (req, res) => {
   res.send("welcome to the page")
