@@ -8,17 +8,20 @@ const userRouter = require('./routes/userRouter')
 const productRouter = require('./routes/productRouter')
 const ownerRouter = require('./routes/ownersRouter')
 
+const indexRouter = require('./routes/index');
+
 const db = require('./config/mongoose-connectin')
 
-app.set('view engine', 'ejs')
+app.set("view engine", "ejs")
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(express.static(path.join(__dirname, "public")))
 app.use(cookieParser())
 
-app.use('/owerns', ownerRouter)
-app.use('/product', productRouter)
+app.use('/owners', ownerRouter)
+app.use('/products', productRouter)
 app.use('/users', userRouter)
+app.use('/', indexRouter)
 
 app.get('/', (req, res) => {
   res.send("welcome to the page")

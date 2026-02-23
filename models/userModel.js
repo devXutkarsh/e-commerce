@@ -6,16 +6,15 @@ const userSchema = mongoose.Schema({
   email: String,
   password: String,
   cart: {
-    typeof: Array,
+    type: Array,
     default: []
   },
-  isadmin: Boolean,
   orders: {
-    typeof: Array,
+    type: Array,
     default: []
   },
   contact: Number,
   picture: String
 })
 
-exports.module = mongoose.model('user', userSchema)
+module.exports = mongoose.model('user', userSchema)
