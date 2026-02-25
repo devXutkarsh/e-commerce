@@ -6,7 +6,6 @@ const config=require("config")
 
 mongoose.connect(`${config.get("MONGOOSE_URL")}/scatch`)
   .then(() => {
-    console.log("hello")
     dbgr("connected ..")
   })
   .catch((err) => {
