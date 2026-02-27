@@ -12,6 +12,8 @@ const indexRouter = require('./routes/index');
 
 const db = require('./config/mongoose-connectin')
 
+require('dotenv').config()
+
 app.set("view engine", "ejs")
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))

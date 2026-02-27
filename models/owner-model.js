@@ -20,4 +20,5 @@ const OwnerSchema = mongoose.Schema({
 
 });
 
+
 module.exports = mongoose.model('owner', OwnerSchema)
