@@ -7,10 +7,11 @@ const app = express()
 const userRouter = require('./routes/userRouter')
 const productRouter = require('./routes/productRouter')
 const ownerRouter = require('./routes/ownersRouter')
-
 const indexRouter = require('./routes/index');
-
 const db = require('./config/mongoose-connectin')
+
+const session = require('express-session')
+const flash = require('flash')
 
 require('dotenv').config()
 
