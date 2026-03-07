@@ -10,12 +10,22 @@ const ownerRouter = require('./routes/ownersRouter')
 const indexRouter = require('./routes/index');
 const db = require('./config/mongoose-connectin')
 
-const session = require('express-session')
-const flash = require('flash')
+const expressSession = require('express-session')
+const flash = require('connect-flash')
+
+
+app.use(expressSession({
+  resave: false,
+  saveUninitialized: false,
+  secret: "secretkey"
+}))
+
+app.use(flash())
 
 require('dotenv').config()
 
 app.set("view engine", "ejs")
+app.use("/", require("./routes/index"))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(express.static(path.join(__dirname, "public")))
@@ -24,11 +34,11 @@ app.use(cookieParser())
 app.use('/owners', ownerRouter)
 app.use('/products', productRouter)
 app.use('/users', userRouter)
-app.use('/', indexRouter)
 
-app.get('/', (req, res) => {
-  res.send("welcome to the page")
-})
+
+
+
+
 
 app.listen(3000, () => {
   console.log("server is running..")
